@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: dineflow-backend
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: FRONTEND_URL
+        value: https://dineflow-frontend-gamma.vercel.app
+      - key: CLIENT_URL
+        value: https://dineflow-frontend-gamma.vercel.app
+      - key: PUBLIC_CLIENT_URL
+        value: https://dineflow-frontend-gamma.vercel.app
+      - key: RESTAURANT_UPI_ID
+        value: dineflow@upi
+      - key: TAX_RATE
+        value: "5"
+      - key: SERVICE_CHARGE_RATE
+        value: "5"
